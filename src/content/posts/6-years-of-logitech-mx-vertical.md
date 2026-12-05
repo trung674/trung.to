@@ -96,4 +96,5 @@ Despite its flaws, the MX Vertical is in a class of its own. Everything about it
 If anyone from the Logitech R&D team is reading this blog, please release the MX Vertical 2 with all of the above issues fixed!
 
 [^1]: [YouTube: Logitech MX Vertical ghost release fix](https://www.youtube.com/watch?v=nbXD5pJTvdM)
+
 [^2]: [A Thought Abroad: Fixing My Logitech MX Vertical Mouse](https://www.athoughtabroad.com/posts/fixing-my-logitech-mx-vertical-mouse/)
