@@ -22,6 +22,7 @@ Before starting any migration activity, we need to make sure all file changes (c
 ## Tip #2: Index the data source
 
 Indexing the source directory will give us a full view of what we will be working on:
+
 - the directory structure
 - the file types
 - the total number of files

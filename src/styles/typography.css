@@ -44,7 +44,19 @@
     }
 
     img {
-      @apply border-border mx-auto border;
+      @apply border-border mx-auto border sm:mx-0 sm:max-h-96 sm:w-auto;
+    }
+
+    .image-grid {
+      @apply my-6 grid grid-cols-1 gap-5 sm:mx-0 sm:w-fit sm:grid-cols-2 sm:gap-3;
+
+      p {
+        @apply my-0;
+      }
+
+      img {
+        @apply my-0 w-full sm:max-h-80 sm:w-auto;
+      }
     }
 
     img[role="button"] {
@@ -98,11 +110,11 @@
     }
 
     details:not(.callout) {
-      @apply text-foreground inline-block cursor-pointer select-none [&_p]:hidden [&_ul]:my-0!;
+      @apply text-foreground block [&_ul]:my-0!;
     }
 
     summary {
-      @apply focus-visible:outline-accent focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-dashed;
+      @apply focus-visible:outline-accent hover:text-accent cursor-pointer decoration-dashed underline-offset-4 select-none hover:underline focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-dashed;
     }
 
     pre {

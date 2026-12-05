@@ -115,4 +115,66 @@ const breadcrumbData = {
   </Fragment>
 
   <slot />
+
+  <script is:inline>
+    if (!window.__detailsAnimInit) {
+      window.__detailsAnimInit = true;
+      document.addEventListener("click", event => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const summary = target.closest("details:not(.callout) > summary");
+        if (!summary) return;
+        const details = summary.parentElement;
+        if (!(details instanceof HTMLDetailsElement)) return;
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return;
+        }
+
+        event.preventDefault();
+        const children = Array.from(details.children).filter(
+          el => el !== summary
+        );
+        for (const el of children) {
+          for (const anim of el.getAnimations()) anim.cancel();
+        }
+
+        const isClosing = details.open && details.dataset.state !== "closing";
+
+        if (isClosing) {
+          details.dataset.state = "closing";
+          const anims = children.map(el =>
+            el.animate(
+              [
+                { opacity: 1, transform: "translateY(0)" },
+                { opacity: 0, transform: "translateY(-4px)" },
+              ],
+              { duration: 250, easing: "ease-in", fill: "forwards" }
+            )
+          );
+          Promise.all(anims.map(a => a.finished))
+            .then(() => {
+              if (details.dataset.state === "closing") {
+                details.open = false;
+                delete details.dataset.state;
+                for (const anim of anims) anim.cancel();
+              }
+            })
+            .catch(() => {});
+        } else {
+          details.dataset.state = "open";
+          details.open = true;
+          for (const el of children) {
+            el.animate(
+              [
+                { opacity: 0, transform: "translateY(-4px)" },
+                { opacity: 1, transform: "translateY(0)" },
+              ],
+              { duration: 300, easing: "ease-out" }
+            );
+          }
+        }
+      });
+    }
+  </script>
 </Layout>
